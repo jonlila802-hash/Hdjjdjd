@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>دانلود بازی</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #ffe0f0 0%, #fce4ec 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px 15px 40px;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* تصویر بالای صفحه */
+        .top-image {
+            width: 100%;
+            max-width: 500px;
+            height: auto;
+            border-radius: 20px;
+            box-shadow: 0 8px 24px rgba(255, 105, 180, 0.25);
+            margin-bottom: 20px;
+            object-fit: cover;
+        }
+
+        /* گرافیک صورتی - دایره‌های تزئینی */
+        .pink-graphics {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .circle {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(255, 105, 180, 0.15);
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .circle:nth-child(1) {
+            width: 120px; height: 120px;
+            top: 10%; left: -40px;
+            animation-delay: 0s;
+        }
+        .circle:nth-child(2) {
+            width: 80px; height: 80px;
+            top: 40%; right: -20px;
+            animation-delay: 1s;
+        }
+        .circle:nth-child(3) {
+            width: 160px; height: 160px;
+            bottom: 15%; left: -60px;
+            animation-delay: 2s;
+        }
+        .circle:nth-child(4) {
+            width: 60px; height: 60px;
+            top: 70%; right: 10%;
+            animation-delay: 3s;
+        }
+        .circle:nth-child(5) {
+            width: 100px; height: 100px;
+            top: 20%; right: 30%;
+            animation-delay: 4s;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) scale(1); }
+            50% { transform: translateY(-20px) scale(1.05); }
+        }
+
+        /* محتوا بالای گرافیک */
+        .app-name,
+        .rating,
+        .download-btn,
+        .file-info,
+        .comments-section {
+            position: relative;
+            z-index: 1;
+        }
+
+        .app-name {
+            font-size: 2rem;
+            color: #d81b60;
+            margin-bottom: 15px;
+            text-shadow: 0 2px 8px rgba(216, 27, 96, 0.2);
+            font-weight: 700;
+        }
+
+        /* بخش امتیاز */
+        .rating {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: #fff;
+            padding: 10px 20px;
+            border-radius: 50px;
+            box-shadow: 0 4px 12px rgba(255, 105, 180, 0.15);
+            margin-bottom: 25px;
+            font-size: 1rem;
+            color: #555;
+        }
+
+        .rating-value {
+            font-weight: 700;
+            color: #d81b60;
+        }
+
+        .rating-stars {
+            display: flex;
+            gap: 3px;
+            color: #ffb300;
+            font-size: 0.95rem;
+        }
+
+        /* دکمه دانلود */
+        .download-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: linear-gradient(135deg, #ff4081 0%, #d81b60 100%);
+            color: #fff;
+            text-decoration: none;
+            padding: 15px 50px;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            font-weight: 700;
+            box-shadow: 0 6px 20px rgba(216, 27, 96, 0.4);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            margin-bottom: 10px;
+        }
+
+        .download-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 28px rgba(216, 27, 96, 0.5);
+        }
+
+        .download-btn:active {
+            transform: translateY(0);
+        }
+
+        .file-info {
+            font-size: 0.85rem;
+            color: #888;
+            margin-bottom: 30px;
+        }
+
+        /* بخش نظرات */
+        .comments-section {
+            width: 100%;
+            max-width: 500px;
+            background: #fff;
+            border-radius: 20px;
+            padding: 20px;
+            box-shadow: 0 6px 20px rgba(255, 105, 180, 0.12);
+        }
+
+        .comments-title {
+            font-size: 1.3rem;
+            color: #d81b60;
+            margin-bottom: 18px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #fce4ec;
+        }
+
+        .comment {
+            background: #fff5f9;
+            border-radius: 12px;
+            padding: 12px 15px;
+            margin-bottom: 12px;
+            border-right: 4px solid #ff80ab;
+            transition: background 0.2s;
+        }
+
+        .comment:last-child {
+            margin-bottom: 0;
+        }
+
+        .comment:hover {
+            background: #ffe4ef;
+        }
+
+        .comment-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 6px;
+        }
+
+        .comment-author {
+            font-weight: 700;
+            color: #d81b60;
+            font-size: 0.95rem;
+        }
+
+        .comment-date {
+            font-size: 0.75rem;
+            color: #aaa;
+        }
+
+        .comment-text {
+            font-size: 0.9rem;
+            color: #444;
+            line-height: 1.6;
+        }
+
+        /* واکنش‌گرایی */
+        @media (max-width: 480px) {
+            .app-name {
+                font-size: 1.6rem;
+            }
+            .download-btn {
+                padding: 13px 35px;
+                font-size: 1.05rem;
+            }
+            .rating {
+                font-size: 0.9rem;
+                padding: 8px 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- تصویر بالای صفحه -->
+    <img src="http://baziiiii.freehost.io/Fo/preview.jpg" alt="تصویر بالای صفحه" class="top-image">
+    
+    <!-- گرافیک صورتی -->
+    <div class="pink-graphics">
+        <div class="circle"></div>
+        <div class="circle"></div>
+        <div class="circle"></div>
+        <div class="circle"></div>
+        <div class="circle"></div>
+    </div>
+    
+    <h1 class="app-name">سکسی بازی</h1>
+    
+    <!-- بخش امتیاز -->
+    <div class="rating">
+        امتیاز برنامه: <span class="rating-value">4.80</span>
+        <div class="rating-stars">
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star-half-alt"></i>
+        </div>
+    </div>
+    
+    <a href="Io.apk" download="Io.apk" class="download-btn">
+        <i class="fas fa-download"></i>
+        دانلود
+    </a>
+    <div class="file-info">app.apk -</div>
+    
+    <!-- بخش نظرات -->
+    <div class="comments-section">
+        <h2 class="comments-title">نظرات کاربران</h2>
+        
+        <div class="comment">
+            <div class="comment-header">
+                <span class="comment-author">فاطمه</span>
+                <span class="comment-date">1404/5/15</span>
+            </div>
+            <p class="comment-text">😛😛بازی سکسی آنلاین من با دوست پسرم بازی میکنم</p>
+        </div>
+        
+        <div class="comment">
+            <div class="comment-header">
+                <span class="comment-author">فرهاد</span>
+                <span class="comment-date">1404/01/10</span>
+            </div>
+            <p class="comment-text">خیلی حال میده 💦💦</p>
+        </div>
+        
+        <div class="comment">
+            <div class="comment-header">
+                <span class="comment-author">مجید</span>
+                <span class="comment-date">1404/01/05</span>
+            </div>
+            <p class="comment-text">😅😅عالی هر نوع سبکی داره من هروز با دخترا بازی می‌کنم</p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
