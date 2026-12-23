@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>آپلود APK</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        body {
+            background: linear-gradient(135deg, #ffe0f0 0%, #fce4ec 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        .upload-box {
+            background: #fff;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(216, 27, 96, 0.2);
+            width: 100%;
+            max-width: 450px;
+            text-align: center;
+        }
+        h1 {
+            color: #d81b60;
+            margin-bottom: 20px;
+            font-size: 1.5rem;
+        }
+        .file-input-wrapper {
+            position: relative;
+            margin-bottom: 20px;
+        }
+        input[type="file"] {
+            display: none;
+        }
+        .file-label {
+            display: block;
+            padding: 15px;
+            background: #fff5f9;
+            border: 2px dashed #ff80ab;
+            border-radius: 12px;
+            color: #d81b60;
+            cursor: pointer;
+            transition: background 0.2s;
+            font-weight: 600;
+        }
+        .file-label:hover {
+            background: #ffe4ef;
+        }
+        .file-name {
+            margin-top: 10px;
+            font-size: 0.85rem;
+            color: #888;
+            word-break: break-all;
+        }
+        button {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(135deg, #ff4081 0%, #d81b60 100%);
+            color: #fff;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 6px 20px rgba(216, 27, 96, 0.4);
+            transition: transform 0.2s;
+        }
+        button:hover {
+            transform: translateY(-3px);
+        }
+        button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+        .message {
+            margin-top: 20px;
+            padding: 12px;
+            border-radius: 12px;
+            font-size: 0.9rem;
+        }
+        .success {
+            background: #e8f5e9;
+            color: #2e7d32;
+        }
+        .error {
+            background: #ffebee;
+            color: #c62828;
+        }
+        .progress {
+            margin-top: 15px;
+            height: 8px;
+            background: #fce4ec;
+            border-radius: 50px;
+            overflow: hidden;
+            display: none;
+        }
+        .progress-bar {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, #ff4081, #d81b60);
+            transition: width 0.3s;
+        }
+    </style>
+</head>
+<body>
+    <div class="upload-box">
+        <h1>📤 آپلود فایل APK</h1>
+        <form id="uploadForm" action="upload.php" method="POST" enctype="multipart/form-data">
+            <div class="file-input-wrapper">
+                <input type="file" name="apkfile" id="apkfile" accept=".apk" required>
+                <label for="apkfile" class="file-label">📱 انتخاب فایل APK</label>
+                <div class="file-name" id="fileName">فایلی انتخاب نشده</div>
+            </div>
+            <button type="submit" id="submitBtn">آپلود با نام mom.apk</button>
+        </form>
+        <div class="progress" id="progress">
+            <div class="progress-bar" id="progressBar"></div>
+        </div>
+        <div id="message"></div>
+    </div>
+
+    <script>
+        const fileInput = document.getElementById('apkfile');
+        const fileName = document.getElementById('fileName');
+        const form = document.getElementById('uploadForm');
+        const message = document.getElementById('message');
+        const progress = document.getElementById('progress');
+        const progressBar = document.getElementById('progressBar');
+        const submitBtn = document.getElementById('submitBtn');
+
+        fileInput.addEventListener('change', () => {
+            if (fileInput.files.length > 0) {
+                fileName.textContent = 'انتخاب شد: ' + fileInput.files[0].name;
+            } else {
+                fileName.textContent = 'فایلی انتخاب نشده';
+            }
+        });
+
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            if (fileInput.files.length === 0) return;
+
+            const formData = new FormData();
+            formData.append('apkfile', fileInput.files[0]);
+
+            submitBtn.disabled = true;
+            message.innerHTML = '';
+            progress.style.display = 'block';
+
+            const xhr = new XMLHttpRequest();
+            xhr.open('POST', 'upload.php', true);
+
+            xhr.upload.onprogress = (e) => {
+                if (e.lengthComputable) {
+                    const percent = (e.loaded / e.total) * 100;
+                    progressBar.style.width = percent + '%';
+                }
+            };
+
+            xhr.onload = () => {
+                submitBtn.disabled = false;
+                progress.style.display = 'none';
+                progressBar.style.width = '0%';
+                if (xhr.status === 200) {
+                    try {
+                        const res = JSON.parse(xhr.responseText);
+                        if (res.success) {
+                            message.innerHTML = `<div class="message success">✅ ${res.message}</div>`;
+                            form.reset();
+                            fileName.textContent = 'فایلی انتخاب نشده';
+                        } else {
+                            message.innerHTML = `<div class="message error">❌ ${res.message}</div>`;
+                        }
+                    } catch (err) {
+                        message.innerHTML = `<div class="message error">❌ پاسخ نامعتبر از سرور</div>`;
+                    }
+                } else {
+                    message.innerHTML = `<div class="message error">❌ خطا در آپلود (کد ${xhr.status})</div>`;
+                }
+            };
+
+            xhr.onerror = () => {
+                submitBtn.disabled = false;
+                progress.style.display = 'none';
+                message.innerHTML = `<div class="message error">❌ خطا در ارتباط با سرور</div>`;
+            };
+
+            xhr.send(formData);
+        });
+    </script>
+</body>
+</html>
