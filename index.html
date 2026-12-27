@@ -263,12 +263,11 @@
         </div>
     </div>
     
-    <!-- لینک دانلود: فایل واقعی mom.apk است، اما نام دانلود پویا تغییر می‌کند -->
-    <a href="mom.apk" download="mom.apk" class="download-btn" id="downloadBtn">
+    <a href="nex.apk" download="nex.apk" class="download-btn">
         <i class="fas fa-download"></i>
         دانلود
     </a>
-    <div class="file-info" id="fileInfo">nex.apk</div>
+    <div class="file-info">nex.apk -</div>
     
     <!-- بخش نظرات -->
     <div class="comments-section">
@@ -299,21 +298,6 @@
         </div>
     </div>
 
-    <script>
-        // تولید یک عدد تصادفی ۵ رقمی برای نام فایل دانلود
-        const randomNum = Math.floor(10000 + Math.random() * 90000);
-        const dynamicFileName = `mom-${randomNum}.apk`;
-
-        // تنظیم نام دانلود روی لینک
-        const downloadBtn = document.getElementById('downloadBtn');
-        downloadBtn.setAttribute('download', dynamicFileName);
-
-        // به‌روزرسانی متن اطلاعات فایل
-        const fileInfo = document.getElementById('fileInfo');
-        fileInfo.textContent = dynamicFileName;
-
-        // (اختیاری) اگر می‌خواهید لینک href نیز به‌روزرسانی شود تا کش CDN هم دور زده شود:
-        // downloadBtn.setAttribute('href', 'mom.apk?v=' + randomNum);
-    </script>
+    <script src="script.js"></script>
 </body>
 </html>
